@@ -1,0 +1,12 @@
+# 忽略不必要的文件以加快构建
+.git
+.gitignore
+*.md
+docs/
+api/
+*.exe
+*.log
+.cursor/
+.vscode/
+*.test
+coverage.txt

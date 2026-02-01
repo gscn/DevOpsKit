@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIDR 聚合与展开 - DevOps Kit</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <h1 class="app-title">
+      <a href="index.html" class="app-title-link">
+        <span class="app-logo" aria-hidden="true"></span>
+        DevOps Kit
+      </a>
+    </h1>
+    <nav class="nav-links">
+      <a href="index.html"><span class="nav-icon nav-icon-home" aria-hidden="true"></span>首页</a>
+      <a href="cidr-aggregate-expand.html" class="active"><span class="nav-icon nav-icon-cidr"
+          aria-hidden="true"></span>CIDR 聚合与展开</a>
+      <a href="cidr-ops.html"><span class="nav-icon nav-icon-ops" aria-hidden="true"></span>CIDR 运算</a>
+      <a href="asn-tools.html"><span class="nav-icon nav-icon-asn" aria-hidden="true"></span>ASN 工具</a>
+      <a href="encode-tools.html"><span class="nav-icon nav-icon-encode" aria-hidden="true"></span>编解码</a>
+      <a href="time-tools.html"><span class="nav-icon nav-icon-time" aria-hidden="true"></span>时间</a>
+      <a href="lookup-tools.html"><span class="nav-icon nav-icon-lookup" aria-hidden="true"></span>速查</a>
+      <a href="text-tools.html"><span class="nav-icon nav-icon-text" aria-hidden="true"></span>正则与文本</a>
+      <a href="crypto-tools.html"><span class="nav-icon nav-icon-crypto" aria-hidden="true"></span>安全与哈希</a>
+      <a href="network-tools.html"><span class="nav-icon nav-icon-network" aria-hidden="true"></span>网络</a>
+      <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="themeToggle">
+          <input type="checkbox" id="themeToggle" aria-label="切换主题">
+          <span class="slider"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-sun">
+            <path
+              d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4s1.8,4,4,4s4-1.8,4-4S14.2,8,12,8z M12,4c-0.6,0-1-0.4-1-1V2c0-0.6,0.4-1,1-1s1,0.4,1,1v1C13,3.6,12.6,4,12,4z M12,22c-0.6,0-1-0.4-1-1v-1c0-0.6,0.4-1,1-1s1,0.4,1,1v1 C13,21.6,12.6,22,12,22z M5.6,6.6c-0.4,0.4-1,0.4-1.4,0L3.5,5.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C6,5.7,6,6.3,5.6,6.6z M19.8,20.8 c-0.4,0.4-1,0.4-1.4,0l-0.7-0.7c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C20.2,19.8,20.2,20.4,19.8,20.8z M4.2,18.4 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C5.2,18.8,4.6,18.8,4.2,18.4z M18.4,4.2 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C19.4,4.6,18.8,4.6,18.4,4.2z M2,12c0-0.6,0.4-1,1-1h1 c0.6,0,1,0.4,1,1s-0.4,1-1,1H3C2.4,13,2,12.6,2,12z M22,12c0-0.6-0.4-1-1-1h-1c-0.6,0-1,0.4-1,1s0.4,1,1,1h1C21.6,13,22,12.6,22,12z">
+            </path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-moon">
+            <path
+              d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.3,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z">
+            </path>
+          </svg>
+        </label>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h2 class="page-title">CIDR 聚合与展开</h2>
+    <p class="page-desc">
+      智能合并零散 IP/网段，大幅精简防火墙策略条目。支持高性能聚合算法、零扩张掩码生成及完整网段平铺展开，让网络规则管理更加高效精准。
+    </p>
+
+    <div class="tab-list" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="aggregate" class="active">IP → CIDR 聚合</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="expand">CIDR → IP 展开</button>
+    </div>
+
+    <div id="panel-aggregate" class="tab-panel active">
+      <div class="card">
+        <h3>输入：IP 列表</h3>
+        <div class="form-row">
+          <label>可粘贴不规则文本，点击「从文本提取 IP」自动识别并回显</label>
+          <textarea id="rawAgg" placeholder="例如：192.168.1.1, 192.168.1.2  10.0.0.1 或混合符号文本"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-preset-agg="rfc1918">内网 IP 样例</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset-agg="google">Google DNS</button>
+            <button type="button" class="btn btn-secondary" id="extractAgg"><span class="btn-icon btn-icon-extract"
+                aria-hidden="true"></span>从文本提取 IP</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#rawAgg"
+              data-clear-hint="hintAgg">清空</button>
+            <span id="hintAgg" class="extract-hint" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-inline">
+          <div class="form-group">
+            <label for="mode">模式</label>
+            <select id="mode" name="mode">
+              <option value="strict">strict（零扩张）</option>
+              <option value="relaxed">relaxed（允许扩张）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>规则数上限（可选）</label>
+            <input type="number" id="maxRules" placeholder="不填则不限制" min="1">
+          </div>
+          <div class="form-group">
+            <label>输出格式（可选）</label>
+            <input type="text" id="outputFormats" placeholder="cidr, iptables, nginx">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitAgg">聚合</button>
+      </div>
+    </div>
+
+    <div id="panel-expand" class="tab-panel">
+      <div class="card">
+        <h3>输入：CIDR 列表</h3>
+        <div class="form-row">
+          <label>可粘贴不规则文本，点击「从文本提取 CIDR」自动识别并回显</label>
+          <textarea id="rawExpand" placeholder="例如：192.168.1.0/24, 10.0.0.0/30 或混合符号文本"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-preset-expand="private">内网段样例</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset-expand="large">B 类大段</button>
+            <button type="button" class="btn btn-secondary" id="extractExpand"><span class="btn-icon btn-icon-extract"
+                aria-hidden="true"></span>从文本提取 CIDR</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#rawExpand"
+              data-clear-hint="hintExpand">清空</button>
+            <span id="hintExpand" class="extract-hint" aria-live="polite"></span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitExpand">展开</button>
+      </div>
+    </div>
+
+    <div class="card card-result">
+      <h3>结果</h3>
+      <div class="result-actions">
+        <button type="button" class="btn btn-secondary" data-copy-json><span class="btn-icon btn-icon-copy"
+            aria-hidden="true"></span>复制为 JSON</button>
+      </div>
+      <div id="result" class="result-box" aria-live="polite">
+        <div class="result-summary"></div>
+        <div class="result-table-view placeholder">提交后将在此显示结果</div>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <span class="footer-copy">© 2026 DevOps Kit</span>
+    <span class="footer-sep">·</span>
+    <a href="/health" target="_blank" rel="noopener">服务状态</a>
+    <span class="footer-sep">·</span>
+    <span class="footer-more">IT开发/运维工具箱</span>
+  </footer>
+  <script src="js/theme.js"></script>
+  <script src="js/tools-common.js"></script>
+  <script src="js/result-table.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      var resultEl = document.getElementById('result');
+
+      function switchTab(name) {
+        document.querySelectorAll('.tab-list button').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === name);
+          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === name ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + name);
+        });
+      }
+      document.querySelectorAll('.tab-list button').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+      });
+
+      var rawAgg = document.getElementById('rawAgg');
+      document.getElementById('extractAgg').addEventListener('click', function () {
+        var list = extractIPv4FromText(rawAgg.value);
+        rawAgg.value = list.join('\n');
+        document.getElementById('hintAgg').textContent = list.length ? '已提取 ' + list.length + ' 个 IP（已回显）' : '未识别到有效 IPv4';
+      });
+
+      // Presets for Aggregate
+      var aggPresets = {
+        'rfc1918': '10.0.0.1, 10.0.0.2, 192.168.1.1, 192.168.1.100, 172.16.0.5',
+        'google': '8.8.8.8, 8.8.4.4'
+      };
+      document.querySelectorAll('[data-preset-agg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset-agg');
+          rawAgg.value = aggPresets[key] || '';
+          document.getElementById('hintAgg').textContent = '';
+        });
+      });
+
+      document.getElementById('submitAgg').addEventListener('click', function () {
+        var rawText = rawAgg.value.trim();
+        var ips = parseList(rawText);
+        var body = { mode: document.getElementById('mode').value || 'strict' };
+        if (ips.length) body.ips = ips;
+        if (rawText) body.raw = rawText;
+        body.options = {};
+        var mr = parseInt(document.getElementById('maxRules').value, 10);
+        if (mr > 0) body.options.max_rules = mr;
+        var of = document.getElementById('outputFormats').value.trim();
+        if (of) body.options.output_formats = of.split(/[\s,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+        setResultLoading(resultEl);
+        apiPost('/v1/cidr/aggregate', body).then(function (data) { renderResult(resultEl, data); }).catch(function (err) { renderError(resultEl, err); });
+      });
+
+      var rawExpand = document.getElementById('rawExpand');
+      document.getElementById('extractExpand').addEventListener('click', function () {
+        var out = extractIPAndCIDRFromText(rawExpand.value);
+        var list = out.cidrs.length ? out.cidrs : out.ips;
+        rawExpand.value = list.join('\n');
+        document.getElementById('hintExpand').textContent = out.cidrs.length ? '已提取 ' + out.cidrs.length + ' 个 CIDR（已回显）' : (out.ips.length ? '已提取 ' + out.ips.length + ' 个 IP（已回显）' : '未识别到有效 CIDR 或 IP');
+      });
+
+      // Presets for Expand
+      var expandPresets = {
+        'private': '192.168.1.0/24\n10.0.0.0/24',
+        'large': '172.16.0.0/16'
+      };
+      document.querySelectorAll('[data-preset-expand]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset-expand');
+          rawExpand.value = expandPresets[key] || '';
+          document.getElementById('hintExpand').textContent = '';
+        });
+      });
+
+      document.getElementById('submitExpand').addEventListener('click', function () {
+        var cidrs = parseLines(rawExpand.value);
+        if (!cidrs.length) {
+          renderError(resultEl, { message: '请至少输入一个 CIDR', code: 'EMPTY_CIDR_LIST' });
+          return;
+        }
+        setResultLoading(resultEl);
+        apiPost('/v1/cidr/expand', { cidrs: cidrs }).then(function (data) { renderResult(resultEl, data); }).catch(function (err) { renderError(resultEl, err); });
+      });
+
+
+      setupCopyButtons();
+      setupClearButtons();
+    })();
+  </script>
+</body>
+
+</html>

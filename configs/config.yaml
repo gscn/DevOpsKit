@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  read_timeout_seconds: 3
+  write_timeout_seconds: 3
+
+cidr:
+  max_ips_per_request: 10000
+  max_expand_ips: 65536
+
+asn:
+  enabled: true
+  max_ips_per_request: 50
+  api_url: "http://ip-api.com/batch"
+  timeout_seconds: 10
+  # 返回字段（可选：isp, city, countryCode, region, regionName, lat, lon, timezone, asname, mobile, proxy, hosting）
+  # 默认：query,status,message,country,as,org
+  fields:
+    - query
+    - status
+    - message
+    - country
+    - countryCode
+    - city
+    - as
+    - asname
+    - org
+    - isp
+    - mobile
+    - proxy
+    - hosting

@@ -1,0 +1,43 @@
+# 二进制文件
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+DevOpsKit
+
+# 测试与覆盖
+*.test
+*.out
+coverage.txt
+*.prof
+
+# 依赖
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 日志
+*.log
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 构建输出
+dist/
+build/
+
+# 本地配置（如有敏感信息）
+configs/config.local.yaml
+configs/*.local.yaml
+
+# Cursor
+.cursor/

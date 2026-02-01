@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>速查工具 - DevOps Kit</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <h1 class="app-title">
+      <a href="index.html" class="app-title-link">
+        <span class="app-logo" aria-hidden="true"></span>
+        DevOps Kit
+      </a>
+    </h1>
+    <nav class="nav-links">
+      <a href="index.html"><span class="nav-icon nav-icon-home" aria-hidden="true"></span>首页</a>
+      <a href="cidr-aggregate-expand.html"><span class="nav-icon nav-icon-cidr" aria-hidden="true"></span>CIDR 聚合与展开</a>
+      <a href="cidr-ops.html"><span class="nav-icon nav-icon-ops" aria-hidden="true"></span>CIDR 运算</a>
+      <a href="asn-tools.html"><span class="nav-icon nav-icon-asn" aria-hidden="true"></span>ASN 工具</a>
+      <a href="encode-tools.html"><span class="nav-icon nav-icon-encode" aria-hidden="true"></span>编解码</a>
+      <a href="time-tools.html"><span class="nav-icon nav-icon-time" aria-hidden="true"></span>时间</a>
+      <a href="lookup-tools.html" class="active"><span class="nav-icon nav-icon-lookup" aria-hidden="true"></span>速查</a>
+      <a href="text-tools.html"><span class="nav-icon nav-icon-text" aria-hidden="true"></span>正则与文本</a>
+      <a href="crypto-tools.html"><span class="nav-icon nav-icon-crypto" aria-hidden="true"></span>安全与哈希</a>
+      <a href="network-tools.html"><span class="nav-icon nav-icon-network" aria-hidden="true"></span>网络</a>
+      <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="themeToggle">
+          <input type="checkbox" id="themeToggle" aria-label="切换主题">
+          <span class="slider"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-sun">
+            <path
+              d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4s1.8,4,4,4s4-1.8,4-4S14.2,8,12,8z M12,4c-0.6,0-1-0.4-1-1V2c0-0.6,0.4-1,1-1s1,0.4,1,1v1C13,3.6,12.6,4,12,4z M12,22c-0.6,0-1-0.4-1-1v-1c0-0.6,0.4-1,1-1s1,0.4,1,1v1 C13,21.6,12.6,22,12,22z M5.6,6.6c-0.4,0.4-1,0.4-1.4,0L3.5,5.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C6,5.7,6,6.3,5.6,6.6z M19.8,20.8 c-0.4,0.4-1,0.4-1.4,0l-0.7-0.7c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C20.2,19.8,20.2,20.4,19.8,20.8z M4.2,18.4 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C5.2,18.8,4.6,18.8,4.2,18.4z M18.4,4.2 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C19.4,4.6,18.8,4.6,18.4,4.2z M2,12c0-0.6,0.4-1,1-1h1 c0.6,0,1,0.4,1,1s-0.4,1-1,1H3C2.4,13,2,12.6,2,12z M22,12c0-0.6-0.4-1-1-1h-1c-0.6,0-1,0.4-1,1s0.4,1,1,1h1C21.6,13,22,12.6,22,12z">
+            </path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-moon">
+            <path
+              d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.3,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z">
+            </path>
+          </svg>
+        </label>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h2 class="page-title">运维工程师速查手册</h2>
+    <p class="page-desc">
+      告别搜索引擎。为您精选并整理了最常用的运维知识库：包括标准的端口号含义、HTTP 状态码深度解析及 Linux 常用命令速查。是您桌面端随调随用的「第二大脑」。
+    </p>
+
+    <div class="tab-list" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="http" class="active">HTTP 状态码</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="radix">进制转换</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="cert">证书解析</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="ua">UA 解析</button>
+    </div>
+
+    <div id="panel-http" class="tab-panel active">
+      <div class="card">
+        <h3>HTTP 状态码速查</h3>
+        <div class="form-row">
+          <input type="text" id="inputHttp" placeholder="输入状态码如 404 或关键词如 Not Found">
+        </div>
+        <button type="button" class="btn btn-primary" id="btnHttp">查询</button>
+      </div>
+    </div>
+
+    <div id="panel-radix" class="tab-panel">
+      <div class="card">
+        <h3>进制转换</h3>
+        <div class="form-row form-row-inline">
+          <div class="form-group">
+            <label>数值</label>
+            <input type="text" id="inputRadix" placeholder="如 255 或 FF 或 11111111">
+          </div>
+          <div class="form-group">
+            <label>源进制</label>
+            <select id="radixFrom">
+              <option value="10">十进制</option>
+              <option value="2">二进制</option>
+              <option value="8">八进制</option>
+              <option value="16">十六进制</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>目标进制</label>
+            <select id="radixTo">
+              <option value="16">十六进制</option>
+              <option value="10">十进制</option>
+              <option value="2">二进制</option>
+              <option value="8">八进制</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnRadix">转换</button>
+      </div>
+    </div>
+
+    <div id="panel-cert" class="tab-panel">
+      <div class="card">
+        <h3>证书解析（PEM）</h3>
+        <div class="form-row">
+          <textarea id="inputCert"
+            placeholder="粘贴 PEM 格式证书（-----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----）"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm"
+              data-sample="-----BEGIN CERTIFICATE-----&#10;MIICPDCCAaUCBgF0Z9QZBTANBgkqhkiG9w0BAQsFADBaMQswCQYDVQQGEwJDTjEQ&#10;MA4GA1UECAwHQmVpamluZzEQMA4GA1UEBwwHQmVpamluZzETMBEGA1UECgwKSVBT&#10;MlN1Ym5ldDETMBEGA1UEAwwKaXBzMnN1Ym5ldDAeFw0yNDAxMjUwNjAwMDBaFw0y&#10;NTAxMjUwNjAwMDBaMFoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIDAdCZWlqaW5nMRAw&#10;DgYDVQQHDAdCZWlqaW5nMRMwEQYDVQQKDApJUFMyU3VibmV0MRMwEQYDVQQDDApp&#10;cHMyU3VibmV0MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC7X8X8X8X8X8X8&#10;X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8&#10;X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8&#10;X8X8AgMBAAEwDQYJKoZIhvcNAQELBQADgYEAL7X8X8X8X8X8X8X8X8X8X8X8X8X8&#10;X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8&#10;X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8X8&#10;X8X8X8X8X8X8&#10;-----END CERTIFICATE-----"
+              data-target="inputCert">示例 PEM</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#inputCert">清空</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnCert">解析</button>
+      </div>
+    </div>
+
+    <div id="panel-ua" class="tab-panel">
+      <div class="card">
+        <h3>User-Agent 解析</h3>
+        <div class="form-row">
+          <textarea id="inputUa" placeholder="粘贴 UA 字符串，或点击下方按钮使用当前浏览器 UA" rows="3"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary" id="btnUaCurrent">使用当前浏览器 UA</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#inputUa">清空</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnUa">解析</button>
+      </div>
+    </div>
+
+    <div class="card card-result">
+      <h3>结果</h3>
+      <div class="result-actions">
+        <button type="button" class="btn btn-secondary" id="btnCopyResult"><span class="btn-icon btn-icon-copy"
+            aria-hidden="true"></span>复制结果</button>
+      </div>
+      <div id="result" class="result-box" aria-live="polite">
+        <div class="result-summary"></div>
+        <div class="result-table-view placeholder">执行操作后将在此显示结果</div>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <span class="footer-copy">© 2026 DevOps Kit</span>
+    <span class="footer-sep">·</span>
+    <a href="/health" target="_blank" rel="noopener">服务状态</a>
+    <span class="footer-sep">·</span>
+    <span class="footer-more">IT开发/运维工具箱</span>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.37/dist/ua-parser.min.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/tools-common.js"></script>
+  <script src="js/lookup-data.js"></script>
+  <script>
+    (function () {
+      var resultEl = document.getElementById('result');
+      setupTabs('.tab-list', 'panel-');
+      setupToolCopy('#btnCopyResult', function () { return window.lastResultText || ''; });
+
+      // Sample buttons
+      document.querySelectorAll('[data-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var text = btn.getAttribute('data-sample');
+          document.getElementById(targetId).value = text;
+        });
+      });
+
+      document.getElementById('btnHttp').addEventListener('click', function () {
+        var q = document.getElementById('inputHttp').value.trim().toLowerCase();
+        if (!q) return;
+        var list = window.HTTP_STATUS_LIST || [];
+        var filtered = q ? list.filter(function (x) {
+          return String(x.code).indexOf(q) !== -1 || (x.name && x.name.toLowerCase().indexOf(q) !== -1);
+        }) : list;
+        var rows = filtered.slice(0, 25).map(function (x) {
+          return x.code + ' ' + (x.name || '') + ' - ' + (x.desc || '');
+        });
+        var out = rows.length ? rows.join('\n') : '未找到匹配，可输入 404 或 Not Found';
+        renderTextResult(resultEl, out, rows.length ? '找到 ' + rows.length + ' 条' : '');
+      });
+
+      document.getElementById('btnRadix').addEventListener('click', function () {
+        var raw = document.getElementById('inputRadix').value.trim().replace(/^0x|^0b|^0o/i, '');
+        if (!raw) return;
+        var from = parseInt(document.getElementById('radixFrom').value, 10);
+        var to = parseInt(document.getElementById('radixTo').value, 10);
+        try {
+          var n = BigInt(from === 16 ? '0x' + raw : from === 2 ? '0b' + raw : from === 8 ? '0o' + raw : raw);
+          var out = to === 16 ? '0x' + n.toString(16).toUpperCase() : to === 2 ? '0b' + n.toString(2) : to === 8 ? '0o' + n.toString(8) : n.toString();
+          renderTextResult(resultEl, out, '转换完成');
+        } catch (e) {
+          renderToolError(resultEl, '转换失败：' + (e.message || '数值格式错误'));
+        }
+      });
+
+      document.getElementById('btnCert').addEventListener('click', function () {
+        var raw = document.getElementById('inputCert').value.trim();
+        if (!raw) return;
+        try {
+          var m = raw.match(/-----BEGIN[^-]*-----\s*([\s\S]*?)\s*-----END[^-]*-----/);
+          if (!m) throw new Error('未找到 PEM 证书块');
+          var b64 = m[1].replace(/\s/g, '');
+          var bin = atob(b64);
+          var hex = '';
+          for (var i = 0; i < Math.min(bin.length, 64); i++) {
+            hex += ('0' + bin.charCodeAt(i).toString(16)).slice(-2) + (i % 16 === 15 ? '\n' : ' ');
+          }
+          var out = '证书 DER 长度: ' + bin.length + ' 字节\n前 64 字节(hex):\n' + hex;
+          renderTextResult(resultEl, out, '解析完成');
+        } catch (e) {
+          renderToolError(resultEl, '解析失败：' + (e.message || String(e)));
+        }
+      });
+
+      document.getElementById('btnUaCurrent').addEventListener('click', function () {
+        document.getElementById('inputUa').value = navigator.userAgent;
+      });
+      document.getElementById('btnUa').addEventListener('click', function () {
+        var ua = document.getElementById('inputUa').value.trim() || navigator.userAgent;
+        if (!ua) return;
+        try {
+          var p = new UAParser(ua);
+          var b = p.getBrowser();
+          var o = p.getOS();
+          var d = p.getDevice();
+          var lines = [];
+          lines.push('浏览器: ' + (b.name || '-') + ' ' + (b.version || ''));
+          lines.push('引擎: ' + (p.getEngine().name || '-') + ' ' + (p.getEngine().version || ''));
+          lines.push('系统: ' + (o.name || '-') + ' ' + (o.version || ''));
+          lines.push('设备: ' + (d.type || 'desktop') + ' ' + (d.vendor || '') + ' ' + (d.model || ''));
+          var cpu = p.getCPU();
+          if (cpu.architecture) lines.push('CPU: ' + cpu.architecture);
+          renderTextResult(resultEl, lines.join('\n'), '解析完成');
+        } catch (e) {
+          renderToolError(resultEl, '解析失败：' + (e.message || String(e)));
+        }
+      });
+
+      setupCopyButtons();
+      setupClearButtons();
+    })();
+  </script>
+</body>
+
+</html>

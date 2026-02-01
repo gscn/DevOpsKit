@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevOps Kit - IT开发/运维工具箱 - 啄木鸟</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <h1 class="app-title">
+      <a href="index.html" class="app-title-link">
+        <span class="app-logo" aria-hidden="true"></span>
+        DevOps Kit
+      </a>
+    </h1>
+    <nav class="nav-links">
+      <a href="index.html" class="active"><span class="nav-icon nav-icon-home" aria-hidden="true"></span>首页</a>
+      <a href="cidr-aggregate-expand.html"><span class="nav-icon nav-icon-cidr" aria-hidden="true"></span>CIDR 聚合与展开</a>
+      <a href="cidr-ops.html"><span class="nav-icon nav-icon-ops" aria-hidden="true"></span>CIDR 运算</a>
+      <a href="asn-tools.html"><span class="nav-icon nav-icon-asn" aria-hidden="true"></span>ASN 工具</a>
+      <a href="encode-tools.html"><span class="nav-icon nav-icon-encode" aria-hidden="true"></span>编解码</a>
+      <a href="time-tools.html"><span class="nav-icon nav-icon-time" aria-hidden="true"></span>时间</a>
+      <a href="lookup-tools.html"><span class="nav-icon nav-icon-lookup" aria-hidden="true"></span>速查</a>
+      <a href="text-tools.html"><span class="nav-icon nav-icon-text" aria-hidden="true"></span>正则与文本</a>
+      <a href="crypto-tools.html"><span class="nav-icon nav-icon-crypto" aria-hidden="true"></span>安全与哈希</a>
+      <a href="network-tools.html"><span class="nav-icon nav-icon-network" aria-hidden="true"></span>网络</a>
+      <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="themeToggle">
+          <input type="checkbox" id="themeToggle" aria-label="切换主题">
+          <span class="slider"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-sun">
+            <path
+              d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4s1.8,4,4,4s4-1.8,4-4S14.2,8,12,8z M12,4c-0.6,0-1-0.4-1-1V2c0-0.6,0.4-1,1-1s1,0.4,1,1v1C13,3.6,12.6,4,12,4z M12,22c-0.6,0-1-0.4-1-1v-1c0-0.6,0.4-1,1-1s1,0.4,1,1v1 C13,21.6,12.6,22,12,22z M5.6,6.6c-0.4,0.4-1,0.4-1.4,0L3.5,5.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C6,5.7,6,6.3,5.6,6.6z M19.8,20.8 c-0.4,0.4-1,0.4-1.4,0l-0.7-0.7c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C20.2,19.8,20.2,20.4,19.8,20.8z M4.2,18.4 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C5.2,18.8,4.6,18.8,4.2,18.4z M18.4,4.2 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C19.4,4.6,18.8,4.6,18.4,4.2z M2,12c0-0.6,0.4-1,1-1h1 c0.6,0,1,0.4,1,1s-0.4,1-1,1H3C2.4,13,2,12.6,2,12z M22,12c0-0.6-0.4-1-1-1h-1c-0.6,0-1,0.4-1,1s0.4,1,1,1h1C21.6,13,22,12.6,22,12z">
+            </path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-moon">
+            <path
+              d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.3,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z">
+            </path>
+          </svg>
+        </label>
+      </div>
+    </nav>
+  </header>
+  <main class="landing-main">
+    <!-- Hero Section -->
+    <section class="landing-hero reveal">
+      <div class="landing-hero-content">
+        <div class="landing-badge">v1.2.0 • 现已发布</div>
+        <h2 class="landing-title">
+          <span class="landing-title-line1">DevOps Kit</span>
+          <span class="landing-title-line2">专业级开发/运维工具箱</span>
+        </h2>
+        <p class="landing-tagline">
+          一站式解决 IP/CIDR 聚合计算、ASN 数据分析与常用开发编解码需求。为高性能、隐私保护与生产效率而生的 IT 瑞士军刀。
+        </p>
+        <div class="landing-cta">
+          <a href="cidr-aggregate-expand.html" class="btn btn-primary btn-lg">立即探索 →</a>
+          <a href="https://github.com" target="_blank" class="btn btn-secondary btn-lg">GitHub</a>
+        </div>
+      </div>
+      <div class="landing-hero-visual">
+        <img src="img/hero-illustration.png" alt="DevOps Kit Hero" class="hero-img">
+      </div>
+    </section>
+
+    <!-- Impact Stats Bar -->
+    <div class="landing-stats reveal">
+      <div class="stat-item">
+        <span class="stat-value">100%</span>
+        <span class="stat-label">开源免费</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">&lt; 1ms</span>
+        <span class="stat-label">极速响应</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">9+</span>
+        <span class="stat-label">核心模块</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">0</span>
+        <span class="stat-label">隐私泄露</span>
+      </div>
+    </div>
+
+    <h3 class="landing-section-title reveal">核心优势</h3>
+
+    <!-- Core Benefits -->
+    <div class="landing-benefits">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">⚡</div>
+        <h4 class="benefit-title">卓越性能</h4>
+        <p class="benefit-desc">采用 Go 语言后端与预分配内存优化，支持万级 IP 实时聚合，满足超大规模防火墙策略下发需求。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🛡️</div>
+        <h4 class="benefit-title">隐私至上</h4>
+        <p class="benefit-desc">编解码、正则测试等敏感工具完全在本地浏览器执行。CIDR 聚合请求不留存任何用户 IP 数据。</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🎯</div>
+        <h4 class="benefit-title">精准算法</h4>
+        <p class="benefit-desc">提供「零扩张」聚合算法，确保安全策略不产生溢出。深度集成 ASN 数据库，提供精准的归属洞察。</p>
+      </div>
+    </div>
+
+    <h3 class="landing-section-title reveal">工具矩阵</h3>
+
+    <!-- Feature Grid -->
+    <section class="landing-features-wrap">
+      <div class="landing-features">
+        <a href="cidr-aggregate-expand.html" class="feature-card reveal">
+          <span class="feature-icon feature-icon-aggregate" aria-hidden="true"
+            style="background-color: rgba(57, 197, 207, 0.2);"></span>
+          <h4 class="feature-title">CIDR 聚合与展开</h4>
+          <p class="feature-desc">将杂乱的 IP 列表秒变最小单位的 CIDR 集合。适配各类防火墙/WAF 规则场景。</p>
+          <span class="feature-cta">立即使用 →</span>
+        </a>
+        <a href="cidr-ops.html" class="feature-card reveal">
+          <span class="feature-icon feature-icon-ops" aria-hidden="true"></span>
+          <h4 class="feature-title">CIDR 高级运算</h4>
+          <p class="feature-desc">交集、差集、并集运算，以及 IP 包含关系判断。多列表对比与规则精简的利器。</p>
+          <span class="feature-cta">立即使用 →</span>
+        </a>
+        <a href="asn-tools.html" class="feature-card reveal">
+          <span class="feature-icon feature-icon-asn" aria-hidden="true"
+            style="background-color: rgba(163, 113, 247, 0.2);"></span>
+          <h4 class="feature-title">ASN 数据洞察</h4>
+          <p class="feature-desc">深挖 IP 归属，按 ASN/国家聚类统计流量分布。支持 ASN 前缀反查与维度过滤。</p>
+          <span class="feature-cta">立即使用 →</span>
+        </a>
+        <a href="encode-tools.html" class="feature-card reveal">
+          <span class="feature-icon feature-icon-encode" aria-hidden="true"
+            style="background-color: rgba(210, 153, 34, 0.2);"></span>
+          <h4 class="feature-title">智能编解码</h4>
+          <p class="feature-desc">Base64、URL、Hex 转换及 JSON/YAML 互转与格式化。数据完全在本地保护。</p>
+          <span class="feature-cta">进入工具 →</span>
+        </a>
+        <a href="time-tools.html" class="feature-card reveal">
+          <span class="feature-icon feature-icon-time" aria-hidden="true"
+            style="background-color: rgba(251, 192, 45, 0.2);"></span>
+          <h4 class="feature-title">时间与流程</h4>
+          <p class="feature-desc">时间戳双向转换、Cron 表达式可视化解析及多时区同步计算。运维提效之选。</p>
+          <span class="feature-cta">进入工具 →</span>
+        </a>
+        <a href="network-tools.html" class="feature-card reveal">
+          <span class="feature-icon feature-icon-network" aria-hidden="true"
+            style="background-color: rgba(233, 30, 99, 0.2);"></span>
+          <h4 class="feature-title">网络排查</h4>
+          <p class="feature-desc">子网切分计算、各平台端口解析、IP 深度归属查询及常用 DNS 解析链路追溯。</p>
+          <span class="feature-cta">进入工具 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta reveal">
+      <div class="final-cta-content">
+        <h3>准备好提升您的效率了吗？</h3>
+        <p>DevOps Kit 现已完全开源，致力于为全球开发者和运维工程师提供最纯粹的工具体验。</p>
+        <div class="landing-cta" style="justify-content: center;">
+          <a href="cidr-aggregate-expand.html" class="btn btn-primary btn-lg">立即免费开始</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="app-footer">
+    <span class="footer-copy">© 2026 DevOps Kit</span>
+    <span class="footer-sep">·</span>
+    <a href="/health" target="_blank" rel="noopener">服务状态</a>
+    <span class="footer-sep">·</span>
+    <span class="footer-more">IT开发/运维工具箱</span>
+  </footer>
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 滚动渐显逻辑
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealOnScroll = () => {
+        const triggerBottom = window.innerHeight * 0.9;
+        revealElements.forEach(el => {
+          const elTop = el.getBoundingClientRect().top;
+          if (elTop < triggerBottom) {
+            el.classList.add('active');
+          }
+        });
+      };
+      window.addEventListener('scroll', revealOnScroll);
+      revealOnScroll(); // 首次加载检查
+    });
+  </script>
+</body>
+
+</html>

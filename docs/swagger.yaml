@@ -1,0 +1,1054 @@
+basePath: /
+definitions:
+  DevOpsKit_internal_dto.ASNAggregateRequest:
+    properties:
+      ips:
+        description: IPs 要聚合的 IPv4 地址列表
+        items:
+          type: string
+        type: array
+      output_formats:
+        description: OutputFormats 需要返回的平台格式：cidr、iptables、nginx、cloudflare、aliyun、tencent
+        items:
+          type: string
+        type: array
+      raw:
+        description: Raw 多行/逗号/空格分隔的 IP 文本（与 ips 合并）
+        type: string
+    type: object
+  DevOpsKit_internal_dto.ASNFilter:
+    properties:
+      asns:
+        description: ASNs 要匹配的 AS 号列表（任意匹配）
+        items:
+          type: string
+        type: array
+      countries:
+        description: Countries 要匹配的国家/地区列表（国家名称或代码，任意匹配）
+        items:
+          type: string
+        type: array
+      exclude:
+        description: Exclude 是否排除模式（true 表示排除匹配的，false 表示保留匹配的）
+        type: boolean
+      orgs:
+        description: Orgs 要匹配的机构名称（支持部分匹配）
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_internal_dto.ASNFilterRequest:
+    properties:
+      filter:
+        allOf:
+        - $ref: '#/definitions/DevOpsKit_internal_dto.ASNFilter'
+        description: Filter 过滤条件
+      ips:
+        description: IPs 要过滤的 IPv4 地址列表
+        items:
+          type: string
+        type: array
+      output:
+        description: Output 输出类型：ips（默认）、cidrs（聚合为 CIDR）
+        type: string
+      raw:
+        description: Raw 多行/逗号/空格分隔的 IP 文本（与 ips 合并）
+        type: string
+    type: object
+  DevOpsKit_internal_dto.ASNLookupRequest:
+    properties:
+      ips:
+        description: IPs 要查询的 IPv4 地址列表
+        items:
+          type: string
+        type: array
+      raw:
+        description: Raw 多行/逗号/空格分隔的 IP 文本（与 ips 合并）
+        type: string
+    type: object
+  DevOpsKit_internal_dto.ASNPrefixesRequest:
+    properties:
+      asns:
+        description: ASNs 要查询的 AS 号列表（支持 "AS15169" 或 "15169" 格式）
+        items:
+          type: string
+        type: array
+      include_ipv6:
+        description: IncludeIPv6 是否包含 IPv6 前缀（默认 false，仅返回 IPv4）
+        type: boolean
+    type: object
+  DevOpsKit_internal_dto.ASNStatsRequest:
+    properties:
+      ips:
+        description: IPs 要统计的 IPv4 地址列表
+        items:
+          type: string
+        type: array
+      raw:
+        description: Raw 多行/逗号/空格分隔的 IP 文本（与 ips 合并）
+        type: string
+      sample_size:
+        description: SampleSize 每组示例 IP 数（默认 5）
+        type: integer
+      top_n:
+        description: TopN 返回 top N 个 ASN（默认 10，最大 100）
+        type: integer
+    type: object
+  DevOpsKit_internal_dto.AggregateOptions:
+    properties:
+      max_expand_bits:
+        description: MaxExpandBits relaxed 模式允许扩展位数（1~3）
+        type: integer
+      max_rules:
+        description: MaxRules 规则数上限，用于 stats.rule_limit_exceeded 提示
+        type: integer
+      output_formats:
+        description: OutputFormats 需要返回的平台格式：cidr / iptables / nginx / cloudflare
+          / aliyun / tencent
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_internal_dto.AggregateRequest:
+    properties:
+      ips:
+        description: IPs IPv4 地址列表（与 raw 二选一或同时提供，合并后去重）
+        items:
+          type: string
+        type: array
+      mode:
+        type: string
+      options:
+        $ref: '#/definitions/DevOpsKit_internal_dto.AggregateOptions'
+      raw:
+        description: Raw 多行/逗号/空格分隔的 IP 文本，自动解析、去重（与 ips 可同时提供）
+        type: string
+    type: object
+  DevOpsKit_internal_dto.ContainsRequest:
+    properties:
+      cidrs:
+        description: CIDRs 要匹配的 CIDR 列表
+        items:
+          type: string
+        type: array
+      ip:
+        description: IP 要检查的 IPv4 地址
+        type: string
+    type: object
+  DevOpsKit_internal_dto.DnsRequest:
+    properties:
+      domain:
+        example: example.com
+        type: string
+    type: object
+  DevOpsKit_internal_dto.ExpandRequest:
+    properties:
+      cidrs:
+        description: CIDRs 要展开的 CIDR 列表（如 1.2.3.4/30）
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_internal_dto.IpInfoRequest:
+    properties:
+      ip:
+        example: 8.8.8.8
+        type: string
+    type: object
+  DevOpsKit_internal_dto.MergeRequest:
+    properties:
+      cidrs:
+        description: CIDRs 要合并的 CIDR 列表
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_internal_dto.NormalizeRequest:
+    properties:
+      cidrs:
+        description: CIDRs CIDR 列表（与 IPs 至少其一）
+        items:
+          type: string
+        type: array
+      ips:
+        description: IPs IPv4 地址列表（与 CIDRs 至少其一）
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_internal_dto.SetInput:
+    properties:
+      cidrs:
+        items:
+          type: string
+        type: array
+      ips:
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_internal_dto.SetRequest:
+    properties:
+      a:
+        allOf:
+        - $ref: '#/definitions/DevOpsKit_internal_dto.SetInput'
+        description: A 集合 A（ips 或 cidrs 至少其一）
+      b:
+        allOf:
+        - $ref: '#/definitions/DevOpsKit_internal_dto.SetInput'
+        description: B 集合 B（ips 或 cidrs 至少其一）
+      op:
+        description: Op 运算类型：diff（A-B）、intersect（A∩B）、union（A∪B）
+        type: string
+      output:
+        description: Output 输出类型：ips（仅 IP 列表）、cidrs（再聚合为 CIDR）、both（两者都返回）
+        type: string
+    type: object
+  DevOpsKit_pkg_response.ASNAggregateSuccess:
+    properties:
+      asn_count:
+        description: ASNCount 不同 ASN 数
+        type: integer
+      groups:
+        description: Groups 按 ASN 分组的 CIDR 列表
+        items:
+          $ref: '#/definitions/DevOpsKit_pkg_response.ASNGroupCIDR'
+        type: array
+      total_cidrs:
+        description: TotalCIDRs 所有分组 CIDR 总数
+        type: integer
+      total_ips:
+        description: TotalIPs 有效 IP 总数
+        type: integer
+    type: object
+  DevOpsKit_pkg_response.ASNFilterSuccess:
+    properties:
+      cidrs:
+        description: CIDRs 过滤后聚合的 CIDR 列表（output=cidrs 时返回）
+        items:
+          type: string
+        type: array
+      input_count:
+        description: InputCount 输入 IP 数
+        example: 100
+        type: integer
+      ips:
+        description: IPs 过滤后的 IP 列表（output=ips 时返回）
+        items:
+          type: string
+        type: array
+      matched_count:
+        description: MatchedCount 匹配的 IP 数
+        example: 30
+        type: integer
+      output_count:
+        description: OutputCount 输出数量（IPs 或 CIDRs 数）
+        example: 30
+        type: integer
+    type: object
+  DevOpsKit_pkg_response.ASNGroup:
+    properties:
+      asn:
+        description: ASN AS 号
+        type: string
+      count:
+        description: Count 该 ASN 下的 IP 数
+        type: integer
+      country:
+        description: Country 国家
+        type: string
+      org:
+        description: Org 机构名称
+        type: string
+      percent:
+        description: Percent 占比（百分比）
+        type: number
+      sample_ips:
+        description: SampleIPs 示例 IP 列表
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_pkg_response.ASNGroupCIDR:
+    properties:
+      asn:
+        description: ASN AS 号
+        type: string
+      cidr_count:
+        description: CIDRCount CIDR 条数
+        type: integer
+      cidrs:
+        description: CIDRs CIDR 列表
+        items:
+          type: string
+        type: array
+      country:
+        description: Country 国家
+        type: string
+      formats:
+        additionalProperties:
+          type: string
+        description: Formats 按 output_formats 返回的格式化输出（可选）
+        type: object
+      ip_count:
+        description: IPCount 该 ASN 下的 IP 数
+        type: integer
+      org:
+        description: Org 机构名称
+        type: string
+    type: object
+  DevOpsKit_pkg_response.ASNLookupResult:
+    properties:
+      asn:
+        example: AS15169
+        type: string
+      asname:
+        example: GOOGLE
+        type: string
+      city:
+        example: Mountain View
+        type: string
+      country:
+        example: United States
+        type: string
+      country_code:
+        example: US
+        type: string
+      hosting:
+        example: true
+        type: boolean
+      ip:
+        example: 8.8.8.8
+        type: string
+      isp:
+        example: Google LLC
+        type: string
+      lat:
+        example: 37.4223
+        type: number
+      lon:
+        example: -122.085
+        type: number
+      mobile:
+        example: false
+        type: boolean
+      note:
+        type: string
+      ok:
+        example: true
+        type: boolean
+      org:
+        example: Google LLC
+        type: string
+      proxy:
+        example: false
+        type: boolean
+      region:
+        example: California
+        type: string
+      timezone:
+        example: America/Los_Angeles
+        type: string
+    type: object
+  DevOpsKit_pkg_response.ASNLookupSuccess:
+    properties:
+      count:
+        example: 2
+        type: integer
+      results:
+        items:
+          $ref: '#/definitions/DevOpsKit_pkg_response.ASNLookupResult'
+        type: array
+    type: object
+  DevOpsKit_pkg_response.ASNPrefixItem:
+    properties:
+      asn:
+        description: ASN AS 号
+        example: AS15169
+        type: string
+      ipv4_count:
+        description: IPv4Count IPv4 前缀数
+        example: 100
+        type: integer
+      ipv4_prefixes:
+        description: IPv4Prefixes IPv4 前缀列表
+        items:
+          type: string
+        type: array
+      ipv6_count:
+        description: IPv6Count IPv6 前缀数（可选）
+        example: 50
+        type: integer
+      ipv6_prefixes:
+        description: IPv6Prefixes IPv6 前缀列表（可选）
+        items:
+          type: string
+        type: array
+      note:
+        description: Note 失败时的说明
+        type: string
+      ok:
+        description: OK 查询是否成功
+        example: true
+        type: boolean
+    type: object
+  DevOpsKit_pkg_response.ASNPrefixesSuccess:
+    properties:
+      count:
+        description: Count 查询的 ASN 数
+        example: 1
+        type: integer
+      results:
+        description: Results 各 ASN 的前缀列表
+        items:
+          $ref: '#/definitions/DevOpsKit_pkg_response.ASNPrefixItem'
+        type: array
+      total_ipv4_prefixes:
+        description: TotalIPv4Prefixes 所有 ASN 的 IPv4 前缀总数
+        example: 100
+        type: integer
+    type: object
+  DevOpsKit_pkg_response.ASNStatsSuccess:
+    properties:
+      asn_count:
+        description: ASNCount 不同 ASN 数
+        type: integer
+      top_asns:
+        description: TopASNs 按 IP 数排序的 top ASN 列表
+        items:
+          $ref: '#/definitions/DevOpsKit_pkg_response.ASNGroup'
+        type: array
+      total_ips:
+        description: TotalIPs 有效 IP 总数
+        type: integer
+    type: object
+  DevOpsKit_pkg_response.AggregateStats:
+    properties:
+      merge_ratio:
+        description: 1 - cidr_count/valid_ip_count
+        example: 0.7
+        type: number
+      rule_limit_exceeded:
+        description: 是否超过 options.max_rules
+        example: false
+        type: boolean
+    type: object
+  DevOpsKit_pkg_response.AggregateSuccess:
+    properties:
+      cidr_count:
+        example: 6
+        type: integer
+      cidrs:
+        items:
+          type: string
+        type: array
+      formats:
+        additionalProperties:
+          type: string
+        description: 仅当 options.output_formats 指定时返回
+        type: object
+      input_count:
+        example: 20
+        type: integer
+      mode:
+        example: strict
+        type: string
+      stats:
+        $ref: '#/definitions/DevOpsKit_pkg_response.AggregateStats'
+      valid_ip_count:
+        example: 20
+        type: integer
+    type: object
+  DevOpsKit_pkg_response.ContainsSuccess:
+    properties:
+      contained:
+        example: true
+        type: boolean
+      ip:
+        example: 1.2.3.5
+        type: string
+      matched_cidr:
+        description: 首个匹配的 CIDR，不匹配时为空
+        example: 1.2.3.4/30
+        type: string
+    type: object
+  DevOpsKit_pkg_response.DnsResult:
+    properties:
+      cname:
+        description: CNAME 若存在
+        type: string
+      hosts:
+        description: A/AAAA 解析结果
+        items:
+          type: string
+        type: array
+      mx:
+        description: MX 记录（优先/主机）
+        items:
+          type: string
+        type: array
+      txt:
+        description: TXT 记录
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_pkg_response.ErrDetail:
+    properties:
+      code:
+        example: EMPTY_IP_LIST
+        type: string
+      message:
+        example: IP list is empty
+        type: string
+    type: object
+  DevOpsKit_pkg_response.ErrorBody:
+    properties:
+      error:
+        $ref: '#/definitions/DevOpsKit_pkg_response.ErrDetail'
+    type: object
+  DevOpsKit_pkg_response.ExpandSuccess:
+    properties:
+      cidr_count:
+        example: 2
+        type: integer
+      ip_count:
+        example: 8
+        type: integer
+      ips:
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_pkg_response.IpInfoResult:
+    properties:
+      as:
+        type: string
+      asname:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      countryCode:
+        type: string
+      hosting:
+        type: boolean
+      isp:
+        type: string
+      lat:
+        type: number
+      lon:
+        type: number
+      message:
+        type: string
+      mobile:
+        type: boolean
+      org:
+        type: string
+      proxy:
+        type: boolean
+      query:
+        type: string
+      region:
+        type: string
+      regionName:
+        type: string
+      reverse:
+        type: string
+      status:
+        type: string
+      timezone:
+        type: string
+      zip:
+        type: string
+    type: object
+  DevOpsKit_pkg_response.MergeSuccess:
+    properties:
+      cidrs:
+        items:
+          type: string
+        type: array
+      input_cidr_count:
+        example: 10
+        type: integer
+      merge_ratio:
+        description: 1 - output/input
+        example: 0.7
+        type: number
+      output_cidr_count:
+        example: 3
+        type: integer
+    type: object
+  DevOpsKit_pkg_response.NormalizeSuccess:
+    properties:
+      cidr_count:
+        example: 5
+        type: integer
+      cidrs:
+        description: 规范化后的 CIDR 列表（去重、排序、格式统一）
+        items:
+          type: string
+        type: array
+      ip_count:
+        example: 10
+        type: integer
+      ips:
+        description: 规范化后的 IP 列表（去重、排序）
+        items:
+          type: string
+        type: array
+    type: object
+  DevOpsKit_pkg_response.SetSuccess:
+    properties:
+      cidr_count:
+        description: output=cidrs 或 both 时返回
+        example: 2
+        type: integer
+      cidrs:
+        description: output=cidrs 或 both 时返回
+        items:
+          type: string
+        type: array
+      ip_count:
+        example: 5
+        type: integer
+      ips:
+        description: output=ips 或 both 时返回
+        items:
+          type: string
+        type: array
+      op:
+        example: diff
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: DevOps Kit - IT 开发/运维工具箱后端 API。提供 CIDR 聚合、ASN 反查、时间转换、编解码及网络工具支持。
+  title: DevOps Kit API
+  version: v1
+paths:
+  /v1/asn/aggregate:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        输入 IP 列表，按 ASN 分组后各组做 CIDR 聚合，可选返回 iptables/nginx/cloudflare 等格式。
+        支持 ips 数组或 raw 多行/逗号/空格分隔文本，两者可同时使用。
+      parameters:
+      - description: 请求体：ips 或 raw，可选 output_formats
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ASNAggregateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回按 ASN 分组的 CIDR 列表
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ASNAggregateSuccess'
+        "400":
+          description: ASN_DISABLED / ASN_TOO_MANY_IPS / INVALID_IP_INPUT / ASN_LOOKUP_FAILED
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: 按 ASN 分组聚合 CIDR
+      tags:
+      - asn
+  /v1/asn/filter:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        输入 IP 列表和过滤条件（ASN、国家、机构），返回满足条件的 IP 子集或聚合为 CIDR。
+        支持 ips 数组或 raw 多行/逗号/空格分隔文本，两者可同时使用。
+      parameters:
+      - description: 请求体：ips 或 raw，filter 条件，output 类型
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ASNFilterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回过滤后的 IP 或 CIDR 列表
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ASNFilterSuccess'
+        "400":
+          description: ASN_DISABLED / ASN_TOO_MANY_IPS / INVALID_IP_INPUT / ASN_LOOKUP_FAILED
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: 按 ASN/国家/机构过滤 IP 列表
+      tags:
+      - asn
+  /v1/asn/lookup:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        根据 IPv4 地址批量查询 AS 号、机构、国家等（使用 ip-api.com 批量接口）。需配置 asn.enabled=true。
+        支持两种输入方式：1) ips 数组；2) raw 多行/逗号/空格分隔的 IP 文本。两者可同时使用，会自动去重合并。
+        支持 ?format=text 或 format=csv 导出纯文本/CSV。
+      parameters:
+      - description: 请求体：ips 数组 和/或 raw 文本
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ASNLookupRequest'
+      - description: 导出格式：text 或 csv（默认 JSON）
+        in: query
+        name: format
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回各 IP 的 ASN/机构/国家
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ASNLookupSuccess'
+        "400":
+          description: ASN_DISABLED / ASN_TOO_MANY_IPS / INVALID_IP_INPUT / ASN_LOOKUP_FAILED
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: ASN 反查
+      tags:
+      - asn
+  /v1/asn/prefixes:
+    post:
+      consumes:
+      - application/json
+      description: 输入 AS 号列表，返回各 ASN 宣告的 IPv4（可选 IPv6）前缀列表（使用 BGPView API）。
+      parameters:
+      - description: 请求体：asns 数组，可选 include_ipv6
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ASNPrefixesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回各 ASN 的前缀列表
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ASNPrefixesSuccess'
+        "400":
+          description: ASN_DISABLED / EMPTY_ASN_LIST / ASN_PREFIXES_FAILED
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: 查询 ASN 宣告的 IP 前缀
+      tags:
+      - asn
+  /v1/asn/stats:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        输入 IP 列表，按 ASN 聚合统计（count、占比、示例 IP），返回 top N 个 ASN。
+        支持 ips 数组或 raw 多行/逗号/空格分隔文本，两者可同时使用。
+      parameters:
+      - description: 请求体：ips 或 raw，可选 top_n、sample_size
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ASNStatsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回 ASN 分组统计
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ASNStatsSuccess'
+        "400":
+          description: ASN_DISABLED / ASN_TOO_MANY_IPS / INVALID_IP_INPUT / ASN_LOOKUP_FAILED
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: ASN 聚类统计
+      tags:
+      - asn
+  /v1/cidr/aggregate:
+    post:
+      consumes:
+      - application/json
+      description: 将批量 IPv4 地址合并为最小 CIDR 网段集合，用于防火墙、WAF、封禁策略。支持 ips 数组或 raw 多行/逗号/空格分隔文本，自动去重、排序；不扩大封禁范围。可选
+        options.output_formats 返回 iptables/nginx/cloudflare 格式。支持 ?format=text 或 format=csv
+        导出纯文本/CSV。
+      parameters:
+      - description: 请求体：ips 或 raw 至少其一
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.AggregateRequest'
+      - description: 导出格式：text 或 csv（默认 JSON）
+        in: query
+        name: format
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回 CIDR 列表及统计
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.AggregateSuccess'
+        "400":
+          description: EMPTY_IP_LIST / TOO_MANY_IPS / INVALID_IP_INPUT
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: IP 批量合并为最小 CIDR
+      tags:
+      - cidr
+  /v1/cidr/contains:
+    post:
+      consumes:
+      - application/json
+      description: 检查单个 IPv4 地址是否被指定的 CIDR 列表覆盖，返回是否包含及首个匹配的 CIDR。
+      parameters:
+      - description: 请求体：ip 与 cidrs
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ContainsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回是否包含及匹配的 CIDR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ContainsSuccess'
+        "400":
+          description: INVALID_IP_FOR_CHECK / EMPTY_CIDR_LIST
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: 判断 IP 是否在 CIDR 内
+      tags:
+      - cidr
+  /v1/cidr/expand:
+    post:
+      consumes:
+      - application/json
+      description: 输入多个 CIDR 规则，返回覆盖的所有 IPv4 地址列表（去重、排序）。支持 ?format=text 或 format=csv
+        导出。
+      parameters:
+      - description: 请求体：cidrs 数组
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.ExpandRequest'
+      - description: 导出格式：text 或 csv（默认 JSON）
+        in: query
+        name: format
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回 IP 列表及数量
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ExpandSuccess'
+        "400":
+          description: EMPTY_CIDR_LIST / INVALID_CIDR / TOO_MANY_EXPAND_IPS
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: CIDR 反向展开为 IP 列表
+      tags:
+      - cidr
+  /v1/cidr/merge:
+    post:
+      consumes:
+      - application/json
+      description: 输入多个 CIDR 规则，合并为最小 CIDR 集合（先展开为 IP 再聚合）。支持 ?format=text 或 format=csv
+        导出。
+      parameters:
+      - description: 请求体：cidrs 数组
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.MergeRequest'
+      - description: 导出格式：text 或 csv（默认 JSON）
+        in: query
+        name: format
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回合并后的 CIDR 列表
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.MergeSuccess'
+        "400":
+          description: EMPTY_CIDR_LIST / INVALID_CIDR / TOO_MANY_EXPAND_IPS
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: CIDR 列表合并为最小 CIDR
+      tags:
+      - cidr
+  /v1/cidr/normalize:
+    post:
+      consumes:
+      - application/json
+      description: 对 IP 或 CIDR 列表进行去重、排序、格式统一（如 CIDR 统一为 a.b.c.d/n）。
+      parameters:
+      - description: 请求体：ips 或 cidrs 至少其一
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.NormalizeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回规范化后的列表
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.NormalizeSuccess'
+        "400":
+          description: EMPTY_IP_LIST
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: IP/CIDR 列表规范化
+      tags:
+      - cidr
+  /v1/cidr/set:
+    post:
+      consumes:
+      - application/json
+      description: 对两批 IP 或 CIDR 执行差集（A-B）、交集（A∩B）、并集（A∪B），可返回 ips 或再聚合为 cidrs。
+      parameters:
+      - description: 请求体：a、b、op、output
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.SetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回运算结果
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.SetSuccess'
+        "400":
+          description: INVALID_SET_OP / EMPTY_SET_INPUT
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: INTERNAL_ERROR
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: 集合运算（差集/交集/并集）
+      tags:
+      - cidr
+  /v1/tools/dns:
+    post:
+      consumes:
+      - application/json
+      description: 使用 Go net 包解析域名：A/AAAA、CNAME、MX、TXT
+      parameters:
+      - description: 请求体：domain
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.DnsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.DnsResult'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: 域名解析
+      tags:
+      - tools
+  /v1/tools/ip-info:
+    post:
+      consumes:
+      - application/json
+      description: 代理 ip-api.com 单条接口，返回 IP 归属地、ISP、AS 等信息
+      parameters:
+      - description: 请求体：ip
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/DevOpsKit_internal_dto.IpInfoRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.IpInfoResult'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/DevOpsKit_pkg_response.ErrorBody'
+      summary: IP 归属查询
+      tags:
+      - tools
+schemes:
+- http
+- https
+swagger: "2.0"

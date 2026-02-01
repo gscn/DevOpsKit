@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASN 工具 - DevOps Kit</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+  <header class="app-header">
+    <h1 class="app-title">
+      <a href="index.html" class="app-title-link">
+        <span class="app-logo" aria-hidden="true"></span>
+        DevOps Kit
+      </a>
+    </h1>
+    <nav class="nav-links">
+      <a href="index.html"><span class="nav-icon nav-icon-home" aria-hidden="true"></span>首页</a>
+      <a href="cidr-aggregate-expand.html"><span class="nav-icon nav-icon-cidr" aria-hidden="true"></span>CIDR 聚合与展开</a>
+      <a href="cidr-ops.html"><span class="nav-icon nav-icon-ops" aria-hidden="true"></span>CIDR 运算</a>
+      <a href="asn-tools.html" class="active"><span class="nav-icon nav-icon-asn" aria-hidden="true"></span>ASN 工具</a>
+      <a href="encode-tools.html"><span class="nav-icon nav-icon-encode" aria-hidden="true"></span>编解码</a>
+      <a href="time-tools.html"><span class="nav-icon nav-icon-time" aria-hidden="true"></span>时间</a>
+      <a href="lookup-tools.html"><span class="nav-icon nav-icon-lookup" aria-hidden="true"></span>速查</a>
+      <a href="text-tools.html"><span class="nav-icon nav-icon-text" aria-hidden="true"></span>正则与文本</a>
+      <a href="crypto-tools.html"><span class="nav-icon nav-icon-crypto" aria-hidden="true"></span>安全与哈希</a>
+      <a href="network-tools.html"><span class="nav-icon nav-icon-network" aria-hidden="true"></span>网络</a>
+      <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="themeToggle">
+          <input type="checkbox" id="themeToggle" aria-label="切换主题">
+          <span class="slider"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-sun">
+            <path
+              d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4s1.8,4,4,4s4-1.8,4-4S14.2,8,12,8z M12,4c-0.6,0-1-0.4-1-1V2c0-0.6,0.4-1,1-1s1,0.4,1,1v1C13,3.6,12.6,4,12,4z M12,22c-0.6,0-1-0.4-1-1v-1c0-0.6,0.4-1,1-1s1,0.4,1,1v1 C13,21.6,12.6,22,12,22z M5.6,6.6c-0.4,0.4-1,0.4-1.4,0L3.5,5.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C6,5.7,6,6.3,5.6,6.6z M19.8,20.8 c-0.4,0.4-1,0.4-1.4,0l-0.7-0.7c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l0.7,0.7C20.2,19.8,20.2,20.4,19.8,20.8z M4.2,18.4 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C5.2,18.8,4.6,18.8,4.2,18.4z M18.4,4.2 c-0.4-0.4-0.4-1,0-1.4l0.7-0.7c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-0.7,0.7C19.4,4.6,18.8,4.6,18.4,4.2z M2,12c0-0.6,0.4-1,1-1h1 c0.6,0,1,0.4,1,1s-0.4,1-1,1H3C2.4,13,2,12.6,2,12z M22,12c0-0.6-0.4-1-1-1h-1c-0.6,0-1,0.4-1,1s0.4,1,1,1h1C21.6,13,22,12.6,22,12z">
+            </path>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+            class="theme-switch-icon vt-switch-appearance-moon">
+            <path
+              d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.3,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z">
+            </path>
+          </svg>
+        </label>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <h2 class="page-title">ASN 数据深度洞察</h2>
+    <p class="page-desc">
+      不仅仅是反查。深度集成 BGP 路由数据，支持精准的 ASN 归属识别、大批量 IP 的地域分布聚类、以及按运营商维度的 CIDR 聚合。助力于流量画像分析与全球骨干网架构梳理。
+    </p>
+
+    <div class="tab-list" role="tablist">
+      <button type="button" role="tab" data-tab="lookup" class="active">ASN 反查</button>
+      <button type="button" role="tab" data-tab="stats">聚类统计</button>
+      <button type="button" role="tab" data-tab="aggregate">分组聚合</button>
+      <button type="button" role="tab" data-tab="filter">按属性过滤</button>
+      <button type="button" role="tab" data-tab="prefixes">ASN 前缀</button>
+    </div>
+
+    <div id="panel-lookup" class="tab-panel active">
+      <div class="card">
+        <h3>IP 列表（单次最多 50 个）</h3>
+        <div class="form-row">
+          <textarea id="rawLookup" placeholder="可粘贴不规则文本，点击「从文本提取 IP」自动识别"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="8.8.8.8, 114.114.114.114, 1.1.1.1"
+              data-target="rawLookup">示例 IP</button>
+            <button type="button" class="btn btn-secondary" id="extractLookup"><span class="btn-icon btn-icon-extract"
+                aria-hidden="true"></span>从文本提取 IP</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#rawLookup"
+              data-clear-hint="hintLookup">清空</button>
+            <span id="hintLookup" class="extract-hint"></span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitLookup">查询</button>
+      </div>
+    </div>
+
+    <div id="panel-stats" class="tab-panel">
+      <div class="card">
+        <h3>IP 列表</h3>
+        <div class="form-row">
+          <textarea id="rawStats" placeholder="可粘贴不规则文本"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm"
+              data-sample="8.8.8.8&#10;8.8.4.4&#10;1.1.1.1&#10;1.0.0.1&#10;114.114.114.114" data-target="rawStats">示例 IP
+              列表</button>
+            <button type="button" class="btn btn-secondary" id="extractStats"><span class="btn-icon btn-icon-extract"
+                aria-hidden="true"></span>从文本提取 IP</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#rawStats"
+              data-clear-hint="hintStats">清空</button>
+            <span id="hintStats" class="extract-hint"></span>
+          </div>
+        </div>
+        <div class="form-row form-row-inline">
+          <div class="form-group">
+            <label for="topN">Top N</label>
+            <input type="number" id="topN" name="topN" value="10" min="1" max="100">
+          </div>
+          <div class="form-group">
+            <label for="sampleSize">每组示例 IP 数</label>
+            <input type="number" id="sampleSize" name="sampleSize" value="5" min="1">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitStats">统计</button>
+      </div>
+    </div>
+
+    <div id="panel-aggregate" class="tab-panel">
+      <div class="card">
+        <h3>IP 列表（按 ASN 分组后每组做 CIDR 聚合）</h3>
+        <div class="form-row">
+          <textarea id="rawAgg" placeholder="可粘贴不规则文本"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary" id="extractAgg"><span class="btn-icon btn-icon-extract"
+                aria-hidden="true"></span>从文本提取 IP</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#rawAgg"
+              data-clear-hint="hintAgg">清空</button>
+            <span id="hintAgg" class="extract-hint"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>输出格式（可选）</label>
+          <input type="text" id="outputFormats" placeholder="cidr, iptables, nginx">
+        </div>
+        <button type="button" class="btn btn-primary" id="submitAgg">聚合</button>
+      </div>
+    </div>
+
+    <div id="panel-filter" class="tab-panel">
+      <div class="card">
+        <h3>IP 列表</h3>
+        <div class="form-row">
+          <textarea id="rawFilter" placeholder="可粘贴不规则文本"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary" id="extractFilter"><span class="btn-icon btn-icon-extract"
+                aria-hidden="true"></span>从文本提取 IP</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#rawFilter"
+              data-clear-hint="hintFilter">清空</button>
+            <span id="hintFilter" class="extract-hint"></span>
+          </div>
+        </div>
+        <h3>过滤条件（至少填一项）</h3>
+        <div class="form-row">
+          <input type="text" id="filterAsns" placeholder="ASN 逗号分隔，如 AS15169, 13335">
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="AS15169, AS13335"
+              data-target="filterAsns">Google & Cloudflare</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <input type="text" id="filterCountries" placeholder="国家名称或代码，逗号分隔">
+        </div>
+        <div class="form-row">
+          <input type="text" id="filterOrgs" placeholder="机构（部分匹配），逗号分隔">
+        </div>
+        <div class="form-row form-row-inline">
+          <div class="form-group chk-group">
+            <label><input type="checkbox" id="filterExclude"> 排除模式</label>
+          </div>
+          <div class="form-group">
+            <label for="filterOutput">输出类型</label>
+            <select id="filterOutput" name="filterOutput">
+              <option value="ips">IP 列表</option>
+              <option value="cidrs">CIDR 列表</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitFilter">过滤</button>
+      </div>
+    </div>
+
+    <div id="panel-prefixes" class="tab-panel">
+      <div class="card">
+        <h3>ASN 列表（每行一个，支持 AS15169 或 15169，单次最多 20 个）</h3>
+        <div class="form-row">
+          <textarea id="asnsPrefixes" placeholder="AS15169&#10;13335"></textarea>
+          <div class="extract-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="AS15169&#10;AS13335&#10;AS45090"
+              data-target="asnsPrefixes">示例 ASN</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-clear-target="#asnsPrefixes">清空</button>
+          </div>
+        </div>
+        <div class="form-row chk-group">
+          <label><input type="checkbox" id="includeIPv6"> 包含 IPv6 前缀</label>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitPrefixes">查询</button>
+      </div>
+    </div>
+
+    <div class="card card-result">
+      <h3>结果</h3>
+      <div class="result-actions">
+        <button type="button" class="btn btn-secondary" data-copy-json><span class="btn-icon btn-icon-copy"
+            aria-hidden="true"></span>复制为 JSON</button>
+      </div>
+      <div id="result" class="result-box" aria-live="polite">
+        <div class="result-summary"></div>
+        <div class="result-table-view placeholder">提交后将在此显示结果</div>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">
+    <span class="footer-copy">© 2026 DevOps Kit</span>
+    <span class="footer-sep">·</span>
+    <a href="/health" target="_blank" rel="noopener">服务状态</a>
+    <span class="footer-sep">·</span>
+    <span class="footer-more">IT开发/运维工具箱</span>
+  </footer>
+  <script src="js/theme.js"></script>
+  <script src="js/tools-common.js"></script>
+  <script src="js/result-table.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    (function () {
+      var resultEl = document.getElementById('result');
+
+      function switchTab(name) {
+        document.querySelectorAll('.tab-list button').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === name);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + name);
+        });
+      }
+      document.querySelectorAll('.tab-list button').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+      });
+
+      // Sample buttons
+      document.querySelectorAll('[data-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var text = btn.getAttribute('data-sample');
+          var input = document.getElementById(targetId);
+          input.value = text;
+        });
+      });
+
+      function doReq(promise) {
+        setResultLoading(resultEl);
+        promise.then(function (data) { renderResult(resultEl, data); }).catch(function (err) { renderError(resultEl, err); });
+      }
+
+      var rawLookup = document.getElementById('rawLookup');
+      document.getElementById('extractLookup').addEventListener('click', function () {
+        var list = extractIPv4FromText(rawLookup.value);
+        rawLookup.value = list.join('\n');
+        document.getElementById('hintLookup').textContent = list.length ? '已提取 ' + list.length + ' 个 IP' : '未识别到有效 IPv4';
+      });
+      document.getElementById('submitLookup').addEventListener('click', function () {
+        var rawText = rawLookup.value.trim();
+        var ips = parseList(rawText);
+        var body = {};
+        if (ips.length) body.ips = ips;
+        if (rawText) body.raw = rawText;
+        if (!ips.length && !rawText) { renderError(resultEl, { message: '请输入至少一个 IP', code: 'EMPTY_IP_LIST' }); return; }
+        doReq(apiPost('/v1/asn/lookup', body));
+      });
+
+      var rawStats = document.getElementById('rawStats');
+      document.getElementById('extractStats').addEventListener('click', function () {
+        var list = extractIPv4FromText(rawStats.value);
+        rawStats.value = list.join('\n');
+        document.getElementById('hintStats').textContent = list.length ? '已提取 ' + list.length + ' 个 IP' : '未识别到有效 IPv4';
+      });
+      document.getElementById('submitStats').addEventListener('click', function () {
+        var rawText = rawStats.value.trim();
+        var ips = parseList(rawText);
+        var body = {};
+        if (ips.length) body.ips = ips;
+        if (rawText) body.raw = rawText;
+        var tn = parseInt(document.getElementById('topN').value, 10);
+        if (tn > 0) body.top_n = tn;
+        var ss = parseInt(document.getElementById('sampleSize').value, 10);
+        if (ss > 0) body.sample_size = ss;
+        if (!ips.length && !rawText) { renderError(resultEl, { message: '请输入至少一个 IP', code: 'EMPTY_IP_LIST' }); return; }
+        doReq(apiPost('/v1/asn/stats', body));
+      });
+
+      var rawAgg = document.getElementById('rawAgg');
+      document.getElementById('extractAgg').addEventListener('click', function () {
+        var list = extractIPv4FromText(rawAgg.value);
+        rawAgg.value = list.join('\n');
+        document.getElementById('hintAgg').textContent = list.length ? '已提取 ' + list.length + ' 个 IP' : '未识别到有效 IPv4';
+      });
+      document.getElementById('submitAgg').addEventListener('click', function () {
+        var rawText = rawAgg.value.trim();
+        var ips = parseList(rawText);
+        var body = {};
+        if (ips.length) body.ips = ips;
+        if (rawText) body.raw = rawText;
+        var of = document.getElementById('outputFormats').value.trim();
+        if (of) body.output_formats = of.split(/[\s,]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!ips.length && !rawText) { renderError(resultEl, { message: '请输入至少一个 IP', code: 'EMPTY_IP_LIST' }); return; }
+        doReq(apiPost('/v1/asn/aggregate', body));
+      });
+
+      var rawFilter = document.getElementById('rawFilter');
+      document.getElementById('extractFilter').addEventListener('click', function () {
+        var list = extractIPv4FromText(rawFilter.value);
+        rawFilter.value = list.join('\n');
+        document.getElementById('hintFilter').textContent = list.length ? '已提取 ' + list.length + ' 个 IP' : '未识别到有效 IPv4';
+      });
+      document.getElementById('submitFilter').addEventListener('click', function () {
+        var rawText = rawFilter.value.trim();
+        var ips = parseList(rawText);
+        var body = {};
+        if (ips.length) body.ips = ips;
+        if (rawText) body.raw = rawText;
+        body.filter = {};
+        var fa = splitComma(document.getElementById('filterAsns').value);
+        var fc = splitComma(document.getElementById('filterCountries').value);
+        var fo = splitComma(document.getElementById('filterOrgs').value);
+        if (fa.length) body.filter.asns = fa;
+        if (fc.length) body.filter.countries = fc;
+        if (fo.length) body.filter.orgs = fo;
+        body.filter.exclude = document.getElementById('filterExclude').checked;
+        body.output = document.getElementById('filterOutput').value || 'ips';
+        if (!ips.length && !rawText) { renderError(resultEl, { message: '请输入至少一个 IP', code: 'EMPTY_IP_LIST' }); return; }
+        if (!fa.length && !fc.length && !fo.length) { renderError(resultEl, { message: '请至少填写一项过滤条件', code: 'EMPTY_FILTER' }); return; }
+        doReq(apiPost('/v1/asn/filter', body));
+      });
+
+      document.getElementById('submitPrefixes').addEventListener('click', function () {
+        var asns = parseLines(document.getElementById('asnsPrefixes').value);
+        if (!asns.length) { renderError(resultEl, { message: '请至少输入一个 ASN', code: 'EMPTY_ASN_LIST' }); return; }
+        var body = { asns: asns, include_ipv6: document.getElementById('includeIPv6').checked };
+        doReq(apiPost('/v1/asn/prefixes', body));
+      });
+
+
+      setupCopyButtons();
+      setupClearButtons();
+    })();
+  </script>
+</body>
+
+</html>
