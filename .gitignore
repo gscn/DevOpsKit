@@ -41,3 +41,6 @@ configs/*.local.yaml
 
 # Cursor
 .cursor/
+
+# Build Artifacts
+DevOpsKit-*

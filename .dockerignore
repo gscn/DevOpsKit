@@ -10,3 +10,4 @@ api/
 .vscode/
 *.test
 coverage.txt
+DevOpsKit-*
